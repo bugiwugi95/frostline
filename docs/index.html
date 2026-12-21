@@ -1,0 +1,68 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="icon" href="data:,"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="192.png"><meta name="theme-color" content="#070f20"><title>Frostline · BMW E36</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:#050914;color:white;font:14px Arial,sans-serif;overflow:hidden}canvas{position:absolute;width:100%;height:100%}header,nav,.row,#touch{position:fixed;display:flex;align-items:center;gap:10px}header,nav{top:clamp(14px,3.5vh,38px)}header{left:4%;font-size:clamp(14px,1.35vw,25px);letter-spacing:.18em;font-weight:900;font-style:italic;height:42px;text-shadow:0 2px 6px #000}nav{right:4%}svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}header svg{width:2.4em;height:2em}
+button,label,article{background:#0b1525c9;border:1px solid #ffffff36;color:white;border-radius:22px;padding:0 15px;display:flex;align-items:center;justify-content:center;gap:9px;min-height:42px;font:inherit;cursor:pointer}button:active,label:active,.on{background:#edf5ff;color:#152139}button:hover,label:hover{border-color:white}button.i{padding:0;width:42px}article{position:fixed;top:calc(clamp(14px,3.5vh,38px) + 52px);right:4%;padding:20px;align-items:stretch;flex-direction:column;cursor:auto;width:min(330px,92vw);gap:14px;border-radius:18px;line-height:1.6}b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}small{color:#bbcadc;letter-spacing:.12em}input{accent-color:#ffa561;vertical-align:middle;float:right} [hidden]{display:none!important}.row{position:static}#game{position:fixed;inset:0;transform:translateZ(0);--short:100vmin}
+#game.sideways{width:100vh;height:100vw;transform-origin:top left;transform:translateX(100vw) rotate(90deg)}
+#touch,#mobileHelp{display:none}
+#hint{position:fixed;bottom:3%;left:4%;white-space:nowrap;letter-spacing:.03em;font-size:13px;transition:opacity 1s}#music svg{color:#ffac72}#music.on svg{color:#a75329}
+
+@media(any-pointer:coarse),(max-width:900px){
+#touch{display:flex;justify-content:space-between;align-items:end;bottom:max(5vmin,env(safe-area-inset-bottom));left:max(5%,env(safe-area-inset-left));right:max(5%,env(safe-area-inset-right));pointer-events:none}
+#stick,#pedals button{pointer-events:auto;border:1px solid #d5e6ff73;background:#0a18327a;box-shadow:inset 0 0 18px #adc9ff19,0 3px 12px #0004;border-radius:50%;-webkit-tap-highlight-color:transparent}
+#stick{position:relative;width:min(22%,clamp(104px,33vmin,158px));aspect-ratio:1;display:grid;place-items:center}
+#stick svg{position:absolute;width:100%;height:100%;stroke:#fff9;stroke-width:2}
+#knob{width:44%;aspect-ratio:1;border:1px solid #fff9;border-radius:50%;background:radial-gradient(circle at 50% 25%,#ecf5ffb8,#8099b4a1);box-shadow:0 3px 10px #0006;transition:transform .15s}
+#stick,#pedals button{opacity:.68;transition:opacity .15s}#stick.active,#pedals button.on{opacity:1}
+#stick.active #knob{transition:none;background:#ffc18cde}
+#pedals{position:relative;width:min(37%,clamp(172px,53vmin,260px));aspect-ratio:1.55}
+#pedals button{position:absolute;bottom:0;padding:0;aspect-ratio:1;width:36%;font-size:clamp(12px,3.4vmin,16px);font-weight:bold}
+#pedals [data-k=KeyW]{right:0;width:44%;background:#49271494;border-color:#ffc394c9;color:#ffddbe}
+#pedals [data-k=KeyS]{right:49%}
+#pedals [data-k=Space]{bottom:61%;right:43%;width:30%;font-size:clamp(11px,3vmin,14px)}
+#touch #pedals button.on{background:#ffbf88;color:#20150d}
+nav,header{top:max(9px,3vmin);gap:6px}
+nav,article{right:max(4%,env(safe-area-inset-right));z-index:3}
+header{left:max(4%,env(safe-area-inset-left));height:36px}
+#hint{bottom:5%;left:44%;transform:translateX(-50%);font-size:12px;padding:0 12px;min-height:34px}
+button.i,#music{min-height:36px;width:36px;padding:0}
+#music span,#desktopHelp{display:none}
+#mobileHelp{display:block}
+article{top:calc(3vmin + 44px);max-height:calc(96% - 50px);overflow-y:auto;justify-content:flex-start;gap:8px;padding:12px;width:min(330px,80%);background:#071226f5}
+article,article *{touch-action:pan-y}article input{touch-action:none}
+}
+body:not(.ready)>:not(#boot){display:none!important}
+#boot{position:fixed;inset:0;background:linear-gradient(#05091444,#05091433,#050914ae),url(winter.jpg) center/cover;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;gap:14px}
+#boot div{background:#071226ed;border-radius:20px;padding:24px;line-height:1.55;max-width:330px}
+#boot a{display:block;color:#091222;background:#fff;border-radius:30px;padding:12px;margin-top:16px;text-decoration:none;font-weight:bold}
+.ready #boot{display:none}
+#live{position:absolute;top:3.6%;left:50%;transform:translateX(-50%);font-size:clamp(9px,1.4vmin,12px);letter-spacing:.13em;white-space:pre;min-height:28px;color:#ffd2a9;background:#07101aa6;border-color:#ffc88b33;z-index:2}#radioToggle{font-size:13px}#reportNext{font-size:18px}#player{max-height:calc(95% - 70px);overflow-y:auto;justify-content:flex-start}#guide{position:absolute;top:15%;right:5%;z-index:1;font-size:clamp(11px,1.8vmin,16px);color:#fff3dc;letter-spacing:.04em;text-shadow:0 1px 5px #000;background:#050e1ca8;border-right:2px solid #ffbc83;padding:7px 12px;pointer-events:none}#reportNext{font-size:12px}#player .row button{padding:0 9px}#player input[type=range]{width:49%}</style>
+<body><section id="boot"><div><b style="letter-spacing:3px">FROSTLINE</b>
+<p id="statusText">Если игра не запустилась в просмотрщике файлов, откройте её в Chrome.</p>
+<a target="_blank" rel="noopener" href="https://bugiwugi95.github.io/frostline/">Открыть игру в браузере</a></div></section>
+<script>
+const statusText=document.getElementById('statusText')
+statusText.textContent='Загружаем зимнюю трассу…'
+function showHelp(){if(!document.body.classList.contains('ready'))statusText.textContent='Игра не запустилась. Попробуйте открыть ссылку в Chrome.'}
+window.addEventListener('error',showHelp)
+setTimeout(showHelp,9000)
+</script>
+<main id="game"><canvas id="view"></canvas>
+<header><svg viewBox="0 0 48 30"><path fill="white" stroke="none" d="M0 26 19 3 26 12 33 5 48 26 33 12 21 26H14L23 16 19 11 8 26Z"/></svg>FROSTLINE</header>
+<nav>
+<button id="music" title="Музыка"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-8v6" stroke-width="2.4"/></svg><span>Музыка</span></button>
+<button id="pause" class="i" title="Пауза и управление"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></svg></button>
+<button id="full" class="i" title="На весь экран"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+</nav>
+<div hidden id="guide"></div><button hidden id="live" aria-label="Выключить хронику"></button><article hidden id="player"><small>FROSTLINE FM　 /　 ALT ROCK</small><b id="track">Afterglow</b><div class="row"><button id="play">Ⅱ</button><button id="next">Следующий</button></div><div>Музыка<input id="vol" type="range" value="44"></div><div>Эфир<input id="voiceLevel" type="range" value="82"></div><div>Двигатель<input id="motor" type="range" value="55"></div><div class="row"><button id="radioToggle">Хроника 2026 · Вкл</button><button id="reportNext" aria-label="Следующий выпуск">Далее FM</button></div><label>＋ Загрузить музыку<input type="file" id="files" hidden accept="audio/*" multiple></label></article>
+<article hidden id="menu"><small>BMW E36　 /　 318ti</small><b>Поездка приостановлена</b><div id="mobileHelp">Веди стик влево или вправо. Для заноса удерживай «Дрифт» в повороте.</div><div id="desktopHelp">W / S　 Газ и тормоз<br>A / D　 Руль　 ·　 Стрелки тоже работают<br>Пробел　 Ручник для дрифта<br>C　 Круиз-контроль　 ·　 P　 Пауза</div><div>У посёлка рули вправо до съезда. На снегу отпусти руль для движения по колее. Влево — обратно на трассу.</div><button id="cruise"></button><small style="letter-spacing:0;font-size:11px">BMW E36 318ti · Nothing Software · CC BY-NC 4.0<br>Snowy Mountain Road Scene · 99.Miles · CC BY 4.0<br><a style="color:#ffbc83" href="#sources" onclick="document.getElementById('sources').hidden=false;return false">Авторы и лицензии</a></small><div hidden id="sources" style="font-size:12px">Адаптированы <a style="color:white" href="https://sketchfab.com/3d-models/bmw-e36-318ti-f1097224b2c240e3903b20ec46d471b5" target="_blank">салон, материалы и приборы</a> · <a style="color:white" href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC</a>. Для дальнего плана использовано <a style="color:white" href="https://sketchfab.com/3d-models/snowy-mountain-road-scene-504729dd1afc4ff0a7dd17687ccd71a1" target="_blank">превью сцены</a> с изменённым освещением · <a style="color:white" href="https://creativecommons.org/licenses/by/4.0/">CC BY</a>. Лес и материалы · Poly Haven CC0.<br>Здания · адаптация <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br><a href="https://sketchfab.com/models/7673ffdea07e4a2b9e6dfc31f16a5eee">Winter Country House</a> · TheWoodWard<br><a href="https://sketchfab.com/models/22e61c8db6a54c59a212e0c1927e0534">Winter House</a> · joelandy<br><a href="https://sketchfab.com/models/3671181c6d744cf78e5d93725b828e82">Little Shop</a> · Shedmon<br><a href="https://sketchfab.com/models/0dbc0ad6c0e5447cb817711f2167f76f">Karelian Orthodox Chapel</a> · andrea.notarstefano<br><a href="https://en.wikipedia.org/wiki/2026">Хроника 2026</a> · синтез Piper, <a href="https://ruslan-corpus.github.io/">Ruslan</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></div><button id="resume">Продолжить поездку</button></article>
+<button id="hint">Включить звук</button>
+<div id="touch">
+<div id="stick" role="slider" aria-label="Руль" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
+<svg viewBox="0 0 120 120"><path d="M22 53l-7 7 7 7m76-14 7 7-7 7M60 7v9m0 88v9"/></svg><div id="knob"></div></div>
+<div id="pedals"><button data-k="Space">Дрифт</button><button data-k="KeyS">Тормоз</button><button data-k="KeyW">Газ</button></div>
+</div>
+</main><audio id="song" src="afterglow.mp3" preload="auto"></audio>
+<script src="world.js"></script><script src="dash.js"></script><script src="drive.js"></script><script src="night.js"></script></html>
+
+<script>if('serviceWorker' in navigator && /^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(console.warn)</script>
