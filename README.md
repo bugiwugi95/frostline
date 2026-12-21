@@ -4,6 +4,6 @@
 
 [Играть](https://bugiwugi95.github.io/frostline/)
 
-Для запуска локально выполните `python3 -m http.server 8080 -d docs`. Для пересборки нужны Node.js и Python 3. Выполните `npm ci`, затем `bash build.sh`. В GitHub Pages выберите ветку main и папку /docs.
+Для запуска локально выполните `python3 -m http.server 8080 -d docs`. Для пересборки нужны Node.js и Python 3. Выполните `npm ci`, затем `bash build.sh`. В GitHub Pages выберите ветку main и папку /(root).
 
 Часть моделей и аудио доступна только для некоммерческого использования. Авторы и лицензии указаны в меню паузы и в конце docs/night.js.
